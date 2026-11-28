@@ -36,9 +36,9 @@ rm -rf "build-$TARGET-stage2"
 mkdir "build-$TARGET-stage2"
 cd "build-$TARGET-stage2"
 
+# keeps u8"" literals as const char[] so libcody builds with C++20 host compilers
 CFLAGS_FOR_TARGET="$TARGET_CFLAGS" \
 CXXFLAGS_FOR_TARGET="$TARGET_CFLAGS" \
-# keeps u8"" literals as const char[] so libcody builds with C++20 host compilers
 CXXFLAGS="-g -O1 -fno-char8_t" \
 CXXFLAGS_FOR_BUILD="-g -O1 -fno-char8_t" \
 ../configure \
