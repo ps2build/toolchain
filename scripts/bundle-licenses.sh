@@ -19,6 +19,9 @@ require_license "$BUILD/ee/gcc/COPYING3"            "$DEST/ee/gcc-COPYING3-GPLv3
 require_license "$BUILD/ee/gcc/COPYING.RUNTIME"    "$DEST/ee/gcc-COPYING.RUNTIME.txt"
 require_license "$BUILD/ee/binutils-gdb/COPYING3"  "$DEST/ee/binutils-COPYING3-GPLv3.txt"
 require_license "$BUILD/ee/newlib/COPYING.NEWLIB"  "$DEST/ee/newlib-COPYING.NEWLIB.txt"
+require_license "$BUILD/ee/pthread-embedded/COPYING"     "$DEST/ee/pthread-embedded-COPYING.txt"
+require_license "$BUILD/ee/pthread-embedded/COPYING.LIB" "$DEST/ee/pthread-embedded-COPYING.LIB-LGPLv2.1.txt"
+require_license "$BUILD/ee/pthread-embedded/LICENSE"     "$DEST/ee/pthread-embedded-LICENSE-MIT.txt"
 
 require_license "$BUILD/iop/gcc/COPYING3"           "$DEST/iop/gcc-COPYING3-GPLv3.txt"
 require_license "$BUILD/iop/gcc/COPYING.RUNTIME"   "$DEST/iop/gcc-COPYING.RUNTIME.txt"
