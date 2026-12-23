@@ -14,7 +14,7 @@ jobs:
     env:
       PS2DEV: /home/runner/ps2dev-native
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -31,7 +31,7 @@ jobs:
         run: |
           scripts/bundle-licenses.sh "$GITHUB_WORKSPACE/build" "$PS2DEV/LICENSES"
           cp LICENSE "$PS2DEV/LICENSE"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: native-linux-toolchain
           path: ${{ env.PS2DEV }}
@@ -44,8 +44,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: native-linux-toolchain
           path: ${{ runner.temp }}/ps2dev
@@ -57,7 +57,7 @@ jobs:
           mkdir -p "${{ runner.temp }}/staging/toolchain"
           mv "${{ runner.temp }}"/ps2dev/* "${{ runner.temp }}/staging/toolchain/"
           (cd "${{ runner.temp }}/staging" && zip -rq "$GITHUB_WORKSPACE/$name.zip" toolchain)
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: ps2-toolchain-*-linux-amd64.zip
       - name: Get dispatch token
@@ -86,7 +86,7 @@ jobs:
       PS2_NATIVE_EE_TOOLS: /home/runner/ps2dev-native/ee
       PS2_NATIVE_IOP_TOOLS: /home/runner/ps2dev-native/iop
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -94,7 +94,7 @@ jobs:
             build-essential texinfo bison flex autoconf automake libtool \
             libgmp-dev libmpfr-dev libmpc-dev zlib1g-dev curl ca-certificates \
             gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 mingw-w64-tools zip
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: native-linux-toolchain
           path: ${{ env.NATIVE }}
@@ -113,7 +113,7 @@ jobs:
         run: |
           scripts/bundle-licenses.sh "$GITHUB_WORKSPACE/build" "$PS2DEV/LICENSES"
           cp LICENSE "$PS2DEV/LICENSE"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: windows-cross-toolchain
           path: ${{ env.PS2DEV }}
@@ -126,7 +126,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: windows-cross-toolchain
           path: ${{ runner.temp }}/staging/toolchain
@@ -134,7 +134,7 @@ jobs:
         run: |
           name="ps2-toolchain-${GITHUB_REF_NAME#v}-windows-amd64"
           (cd "${{ runner.temp }}/staging" && zip -rq "$GITHUB_WORKSPACE/$name.zip" toolchain)
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: ps2-toolchain-*-windows-amd64.zip
       - name: Get dispatch token
